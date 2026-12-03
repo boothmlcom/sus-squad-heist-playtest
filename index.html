@@ -4,6 +4,10 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sus Squad Heist</title>
+		<!-- Godot startup preloads -->
+		<link rel="preload" href="index.wasm" as="fetch" crossorigin="anonymous" type="application/wasm">
+		<link rel="preload" href="squad-a594bb0c0ed7.pck" as="fetch" crossorigin="anonymous">
+		<!-- End Godot startup preloads -->
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -109,7 +113,7 @@ body {
 
 		<script src="engine-mobile.js"></script>
 		<script>
-const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "executable": "index", "mainPack": "squad-dde360ac4960.pck", "fileSizes": {"index.wasm": 39513091, "squad-dde360ac4960.pck": 21595940}, "focusCanvas": true, "gdextensionLibs": [], "ensureCrossOriginIsolationHeaders": false};
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "executable": "index", "mainPack": "squad-a594bb0c0ed7.pck", "fileSizes": {"index.wasm": 39513091, "squad-a594bb0c0ed7.pck": 21596244}, "focusCanvas": true, "gdextensionLibs": [], "ensureCrossOriginIsolationHeaders": false};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
