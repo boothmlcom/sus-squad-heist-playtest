@@ -7,10 +7,13 @@
 
   window.SusSquadDemo = {
     startArgs(maxLevel) {
-      if (page.searchParams.get("pilot") === "nachtdepot") return ["--", "--pilot=nachtdepot"];
-      return level >= 1 && level <= maxLevel
-        ? ["--", "--demo-level=" + level]
-        : [];
+      const args = page.searchParams.get("mute") === "1" ? ["--audio-driver", "Dummy"] : [];
+      if (page.searchParams.get("pilot") === "nachtdepot") {
+        args.push("--", "--pilot=nachtdepot");
+      } else if (level >= 1 && level <= maxLevel) {
+        args.push("--", "--demo-level=" + level);
+      }
+      return args;
     },
     campaign() {
       page.searchParams.delete("level");
