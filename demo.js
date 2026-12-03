@@ -7,6 +7,7 @@
 
   window.SusSquadDemo = {
     startArgs(maxLevel) {
+      if (page.searchParams.get("pilot") === "nachtdepot") return ["--", "--pilot=nachtdepot"];
       return level >= 1 && level <= maxLevel
         ? ["--", "--demo-level=" + level]
         : [];
