@@ -1,0 +1,57 @@
+(() => {
+  const page = new URL(location.href);
+  const levelParam = page.searchParams.get("level");
+  const level = /^[1-9]\d*$/.test(levelParam || "") ? Number(levelParam) : 0;
+  // Publisher-owned HTTPS destinations. Populate when the stores publish the listings.
+  const stores = { apple: "", google: "" };
+
+  window.SusSquadDemo = {
+    startArgs(maxLevel) {
+      return level >= 1 && level <= maxLevel
+        ? ["--", "--demo-level=" + level]
+        : [];
+    },
+    campaign() {
+      page.searchParams.delete("level");
+      location.assign(page.href);
+    },
+    complete(lang, heading, score, apple, google, pending, replay) {
+      if (document.querySelector("#demo-complete")) return;
+      const panel = document.createElement("section");
+      panel.id = "demo-complete";
+      panel.lang = lang;
+      panel.dir = "auto";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-labelledby", "demo-heading");
+      const card = document.createElement("article");
+      const title = document.createElement("h1");
+      title.id = "demo-heading";
+      title.tabIndex = -1;
+      title.textContent = heading;
+      const line = document.createElement("p");
+      line.textContent = score;
+      card.append(title, line);
+      for (const [platform, label] of [["apple", apple], ["google", google]]) {
+        if (!stores[platform]) continue;
+        const link = document.createElement("a");
+        link.href = stores[platform];
+        link.textContent = label;
+        card.append(link);
+      }
+      if (!stores.apple && !stores.google) {
+        const note = document.createElement("p");
+        note.textContent = pending;
+        card.append(note);
+      }
+      const again = document.createElement("button");
+      again.textContent = replay;
+      again.onclick = () => location.reload();
+      card.append(again);
+      panel.append(card);
+      document.body.append(panel);
+      document.querySelector("canvas").inert = true;
+      title.focus();
+    }
+  };
+})();
