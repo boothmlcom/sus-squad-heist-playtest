@@ -10,6 +10,11 @@
       const args = page.searchParams.get("mute") === "1" ? ["--audio-driver", "Dummy"] : [];
       if (page.searchParams.get("pilot") === "nachtdepot") {
         args.push("--", "--pilot=nachtdepot");
+      } else if (page.searchParams.get("pilot") === "hall") {
+        // Zollhalle pilot; plan=A|B|C preloads one of its Regie plans (C ends in a catch)
+        args.push("--", "--pilot=hall");
+        const plan = (page.searchParams.get("plan") || "").toUpperCase();
+        if (/^[ABC]$/.test(plan)) args.push("--plan=" + plan);
       } else if (level >= 1 && level <= maxLevel) {
         args.push("--", "--demo-level=" + level);
       }
